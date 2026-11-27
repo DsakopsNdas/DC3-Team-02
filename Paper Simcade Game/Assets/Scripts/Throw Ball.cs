@@ -1,0 +1,43 @@
+using System.Collections;
+using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEngine;
+
+public class ThrowBall : MonoBehaviour
+{
+
+    public Rigidbody ball;
+
+    [SerializeField] Vector2 pressMousePos;
+    [SerializeField] Vector2 releaseMousePos;
+
+    [SerializeField] public float throwForce;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        pressMousePos = Vector2.zero;
+        releaseMousePos = Vector2.zero;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (Input.GetMouseButtonDown(0))
+        {
+            pressMousePos = Input.mousePosition;
+        }
+
+        if (Input.GetMouseButtonUp(0))
+        {
+            releaseMousePos = Input.mousePosition;
+            Throw();
+        }
+    }
+
+    void Throw()
+    {
+        ball.constraints = RigidbodyConstraints.None;
+        ball.AddForce((pressMousePos.x - releaseMousePos.x) * throwForce, 0, (pressMousePos.y - releaseMousePos.y) * throwForce);
+    }
+}

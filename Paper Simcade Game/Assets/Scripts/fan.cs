@@ -5,17 +5,19 @@ using UnityEngine;
 public class Fan : MonoBehaviour
 {
     public float FanForce = 10f;
+    public float maxSwayAngle = 45f;
+    Vector3 initialRotation;
     
     // Start is called before the first frame update
     void Start()
     {
-
+        initialRotation = transform.localEulerAngles;
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        transform.localEulerAngles = new Vector3(0, Mathf.Cos(Time.time) * maxSwayAngle, 0) + initialRotation;
     }
 
     private void OnTriggerStay(Collider other)

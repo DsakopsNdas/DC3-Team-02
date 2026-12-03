@@ -37,6 +37,11 @@ public class ThrowBall : MonoBehaviour
 
     void Throw()
     {
+        if (ball == null)
+        {
+            ball = GameObject.FindWithTag("Player").GetComponent<Rigidbody>();
+        }
+
         ball.constraints = RigidbodyConstraints.None;
         ball.AddForce((pressMousePos.x - releaseMousePos.x) * throwForce, 0, (pressMousePos.y - releaseMousePos.y) * throwForce);
     }

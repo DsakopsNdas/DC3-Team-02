@@ -7,6 +7,7 @@ public class ThrowBall : MonoBehaviour
 {
 
     public Rigidbody ball;
+    public bool ballThrown = false;
 
     [SerializeField] Vector2 pressMousePos;
     [SerializeField] Vector2 releaseMousePos;
@@ -23,15 +24,23 @@ public class ThrowBall : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (ball == null)
         {
-            pressMousePos = Input.mousePosition;
+            ballThrown = false;
         }
 
-        if (Input.GetMouseButtonUp(0))
+        if (!ballThrown)
         {
-            releaseMousePos = Input.mousePosition;
-            Throw();
+            if (Input.GetMouseButtonDown(0))
+            {
+                pressMousePos = Input.mousePosition;
+            }
+
+            if (Input.GetMouseButtonUp(0))
+            {
+                releaseMousePos = Input.mousePosition;
+                Throw();
+            }
         }
     }
 
@@ -44,5 +53,7 @@ public class ThrowBall : MonoBehaviour
 
         ball.constraints = RigidbodyConstraints.None;
         ball.AddForce((pressMousePos.x - releaseMousePos.x) * throwForce, 0, (pressMousePos.y - releaseMousePos.y) * throwForce);
+
+        ballThrown = true;
     }
 }

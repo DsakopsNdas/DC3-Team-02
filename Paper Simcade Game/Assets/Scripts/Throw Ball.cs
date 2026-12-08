@@ -13,6 +13,7 @@ public class ThrowBall : MonoBehaviour
     [SerializeField] Vector2 releaseMousePos;
 
     [SerializeField] public float throwForce;
+    [SerializeField] public float upwardForce;
 
     // Start is called before the first frame update
     void Start()
@@ -52,7 +53,7 @@ public class ThrowBall : MonoBehaviour
         }
 
         ball.constraints = RigidbodyConstraints.None;
-        ball.AddForce((pressMousePos.x - releaseMousePos.x) * throwForce, 0, (pressMousePos.y - releaseMousePos.y) * throwForce);
+        ball.AddForce((pressMousePos.x - releaseMousePos.x) * throwForce, (releaseMousePos.y - pressMousePos.y) * upwardForce, (pressMousePos.y - releaseMousePos.y) * throwForce);
 
         ballThrown = true;
     }

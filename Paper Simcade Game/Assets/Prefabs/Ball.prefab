@@ -92,7 +92,7 @@ SphereCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 469698957202249470}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 9bc4f1896469e81439bd6f9f8b05c5d0, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -115,8 +115,8 @@ Rigidbody:
   m_GameObject: {fileID: 469698957202249470}
   serializedVersion: 4
   m_Mass: 0.005
-  m_Drag: 0.47
-  m_AngularDrag: 0.05
+  m_Drag: 1.5
+  m_AngularDrag: 2
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -130,6 +130,6 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 14
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2

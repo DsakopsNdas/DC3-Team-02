@@ -12,6 +12,8 @@ public class Bin : MonoBehaviour
     {
         score++;
         if (!fan) return;
+
+        fan.IncreaseDifficulty();
     }
 
     private void OnTriggerEnter(Collider collision)

@@ -603,6 +603,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 314228667447181178, guid: 5e728b657a552094ea1a216d2c4ec6f9, type: 3}
+      propertyPath: fan
+      value: 
+      objectReference: {fileID: 1905504564}
     - target: {fileID: 882045171276560305, guid: 5e728b657a552094ea1a216d2c4ec6f9, type: 3}
       propertyPath: m_Name
       value: Bin

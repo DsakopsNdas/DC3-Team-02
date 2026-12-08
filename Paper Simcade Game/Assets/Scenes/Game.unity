@@ -725,7 +725,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6450da78f6c0c2a499cd11948bde4e5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fanForce: 0.25
+  fanForce: 0.1
   swaySpeed: 1
   maxSwayAngle: 45
 --- !u!1 &1914046298

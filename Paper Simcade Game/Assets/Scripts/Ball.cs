@@ -14,6 +14,7 @@ public class Ball : MonoBehaviour
     [SerializeField] Vector2 releaseMousePos;
 
     [SerializeField] public float throwForce;
+    [SerializeField] public float upwardForce;
 
     [SerializeField] GameObject powerBar;
 
@@ -65,7 +66,7 @@ public class Ball : MonoBehaviour
     void Throw()
     {
         activeBall.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.None;
-        activeBall.GetComponent<Rigidbody>().AddForce((pressMousePos.x - releaseMousePos.x) * throwForce, 0, (pressMousePos.y - releaseMousePos.y) * throwForce);
+        activeBall.GetComponent<Rigidbody>().AddForce((pressMousePos.x - releaseMousePos.x) * throwForce, (releaseMousePos.y - pressMousePos.y) * upwardForce, (pressMousePos.y - releaseMousePos.y) * throwForce);
 
         activeBall = null;
         pressMousePos = Vector2.zero;

@@ -13,8 +13,8 @@ public class Ball : MonoBehaviour
     [SerializeField] Vector2 pressMousePos;
     [SerializeField] Vector2 releaseMousePos;
 
-    [SerializeField] public float throwForce;
-    [SerializeField] public float upwardForce;
+    [SerializeField] public float throwForce = 0.005f;
+    [SerializeField] public float upwardForce = 0.005f;
 
     [SerializeField] GameObject powerBar;
 
@@ -49,7 +49,7 @@ public class Ball : MonoBehaviour
             }
 
             powerBar.GetComponent<RectTransform>().sizeDelta = new Vector2(100, Vector2.Distance(pressMousePos, currentMousePos));
-            powerBar.GetComponent<RectTransform>().localEulerAngles = new Vector3(0, 0, (currentMousePos.x - pressMousePos.x) * 0.5f);
+            powerBar.GetComponent<RectTransform>().localEulerAngles = new Vector3(0, 0, (currentMousePos.x - pressMousePos.x) * -0.35f);
         }
 
         if (Input.GetKeyUp(KeyCode.Space))

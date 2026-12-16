@@ -49,10 +49,10 @@ public class Ball : MonoBehaviour
             }
 
             powerBar.GetComponent<RectTransform>().sizeDelta = new Vector2(100, Vector2.Distance(pressMousePos, currentMousePos));
-            powerBar.GetComponent<RectTransform>().localEulerAngles = new Vector3(0, 0, (currentMousePos.x - pressMousePos.x) * -0.35f);
+            powerBar.GetComponent<RectTransform>().localEulerAngles = new Vector3(0, 0, (currentMousePos.x - pressMousePos.x) * -0.25f);
         }
 
-        if (Input.GetKeyUp(KeyCode.Space))
+        if (Input.GetKeyUp(KeyCode.Space) && Input.GetMouseButton(0) == false)
         {
             foreach (GameObject activeBall in GameObject.FindGameObjectsWithTag("Player"))
             {

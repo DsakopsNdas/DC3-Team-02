@@ -6,6 +6,6 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/OfficeSet 1.unity
-    guid: 7983b9b0bb4afae43b8cd67bbb64464d
+    path: Assets/Scenes/OfficeSet.unity
+    guid: 3aba6013c7e616641962fca3a39da3bf
   m_configObjects: {}
